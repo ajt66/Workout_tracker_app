@@ -236,10 +236,11 @@ public class mainController {
             session.setAttribute("action", "done");
         }
 
-        if (!logSeed) {
-            setActiveProgram(userId);
-            setActiveProgramID(userId);
-            setActiveProgramName(userId);
+        setActiveProgram(userId);
+        setActiveProgramID(userId);
+        setActiveProgramName(userId);
+
+        if (dLogRepo.findByCurrentDate(userId).isEmpty()) {
             String today = LocalDate.now().getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ENGLISH);
             dLogRepo.copyProgramDataForToday(userId, today);
             dLogRepo.changeStatus(userId);
@@ -261,11 +262,11 @@ public class mainController {
 
     @GetMapping("/Logs")
     public String showDailyLog(@ModelAttribute("User_id") Long userid, Model model) {
-        if (getActiveProgramID().equals(null)) {
+        if (getActiveProgramID() == null) {
             model.addAttribute("error", true);
             model.addAttribute("error-message", "No logs available");
         } else {
-            model.addAttribute("curProgram", dLogRepo.findByCurrentDate(userid, getActiveProgramID()));
+            model.addAttribute("curProgram", dLogRepo.findByCurrentDate(userid));
             model.addAttribute("error", false);
         }
 
@@ -279,7 +280,7 @@ public class mainController {
     @GetMapping("/Logs/date")
     public View showDailyLogDate(@ModelAttribute("User_id") Long userid, @RequestParam("date-select") String date,
             Model model) {
-        List<DLDTO> logs = dLogRepo.findByDate(userid, LocalDate.parse(date), getActiveProgramID());
+        List<DLDTO> logs = dLogRepo.findByDate(userid, LocalDate.parse(date));
 
         if (logs.isEmpty()) {
             /*
@@ -294,7 +295,7 @@ public class mainController {
                     .build();
         }
 
-        model.addAttribute("Program", dLogRepo.findByDate(userid, LocalDate.parse(date), getActiveProgramID()));
+        model.addAttribute("Program", dLogRepo.findByDate(userid, LocalDate.parse(date)));
         model.addAttribute("date", LocalDate.parse(date));
         model.addAttribute("day", LocalDate.parse(date).getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ENGLISH));
         return FragmentsRendering
@@ -310,7 +311,7 @@ public class mainController {
         EntryDTO dto = new EntryDTO();
         String day = LocalDate.parse(date).getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ENGLISH);
 
-        dto.setLogs(dLogRepo.findByDate(userid, LocalDate.parse(date), getActiveProgramID()));
+        dto.setLogs(dLogRepo.findByDate(userid, LocalDate.parse(date)));
         setDLEdit(0);
         dto.setDate(date);
         dto.setDay(day);

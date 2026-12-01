@@ -47,7 +47,7 @@ public class homeController {
             cookie.setHttpOnly(true);
             cookie.setPath("/api/main");
             cookie.setMaxAge(3600);
-            cookie.setSecure(true); // Ensure the cookie is sent over HTTPS
+            cookie.setSecure(false); // Ensure the cookie is sent over HTTPS
             response.addCookie(cookie);
             session.setAttribute("action", "register");
 
@@ -75,7 +75,7 @@ public class homeController {
             cookie.setHttpOnly(true);
             cookie.setPath("/api/main");
             cookie.setMaxAge(3600);
-            cookie.setSecure(true);
+            cookie.setSecure(false);
             response.addCookie(cookie);
             session.setAttribute("action", "login");
 

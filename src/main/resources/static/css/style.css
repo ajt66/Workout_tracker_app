@@ -285,7 +285,9 @@ section {
     margin: 0 auto;
     margin-top: 50px;
     display: flex;
-    height: 50vh;
+    min-height: 50vh;
+    height: auto;
+    max-height: 80vh;
     padding: 20px;
     justify-content: center;
     color: #fff;

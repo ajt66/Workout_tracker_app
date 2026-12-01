@@ -98,23 +98,21 @@ public interface DailyLogRepo extends JpaRepository<DailyLog, Long> {
                         d.reps, d.duration, d.comment, d.dstatus
                         FROM workoutapp.daily_log d JOIN workoutapp.exercise_list e ON d.exercise_id = e.exercise_id
                         WHERE EXTRACT(MONTH FROM d.logging_date) = :month AND d.user_id = :user_id AND e.exercise_name IS NOT NULL""", nativeQuery = true)
-        List<DLDTO> findCurrentProgramByMonth(@Param("month") int month, @Param("user_id") Long user_id,
-                        @Param("program_id") Long program_id);
+        List<DLDTO> findCurrentProgramByMonth(@Param("month") int month, @Param("user_id") Long user_id);
 
         @Query(value = """
                         SELECT d.log_id, d.logging_date, d.day, e.exercise_name, d.weights, d.sets,
                         d.reps, d.duration, d.comment, d.dstatus
                         FROM workoutapp.daily_log d JOIN workoutapp.exercise_list e ON d.exercise_id = e.exercise_id
                         WHERE d.user_id = :user_id AND e.exercise_name IS NOT NULL AND d.logging_date = CURRENT_DATE""", nativeQuery = true)
-        List<DLDTO> findByCurrentDate(@Param("user_id") Long user_id, @Param("program_id") Long program_id);
+        List<DLDTO> findByCurrentDate(@Param("user_id") Long user_id);
 
         @Query(value = """
                         SELECT d.log_id, d.logging_date, d.day, e.exercise_name, d.weights, d.sets,
                         d.reps, d.duration, d.comment, d.dstatus
                         FROM workoutapp.daily_log d JOIN workoutapp.exercise_list e ON d.exercise_id = e.exercise_id
                         WHERE d.user_id = :user_id AND e.exercise_name IS NOT NULL AND d.logging_date = :date""", nativeQuery = true)
-        List<DLDTO> findByDate(@Param("user_id") Long user_id, @Param("date") LocalDate date,
-                        @Param("program_id") Long program_id);
+        List<DLDTO> findByDate(@Param("user_id") Long user_id, @Param("date") LocalDate date);
 
         // --------------------------------------------------------------------------------------------------------------------------------------------------
         // Updating repository
